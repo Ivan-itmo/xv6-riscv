@@ -1,5 +1,7 @@
 {
-    "image": "vityamand/xv6:latest",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
     "customizations": {
         "vscode": {
             "extensions": [

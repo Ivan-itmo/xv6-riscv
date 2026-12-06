@@ -101,4 +101,10 @@ struct proc {
   struct file *ofile[NOFILE];  // Open files
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
+
+  int alarm_interval; // интервал в тактах
+  uint64 alarm_handler; //адрес функции fn в памяти пользователя
+  int alarm_ticks; // счетчик, который считает тики после последнего вызова fn
+  int alarm_active; // флаг активации, который показывает, что fn уже вызвана (чтобы избежать случая когда внутри fn вызывается fn)
+  struct trapframe alarm_saved; // для сохранения состояния, чтобы восстановить процесс после окончания работы fn
 };
